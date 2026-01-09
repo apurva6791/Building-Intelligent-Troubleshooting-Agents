@@ -1,0 +1,49 @@
+import nltk
+from nltk.tokenize import word_tokenize
+
+nltk.download('averaged_perceptron_tagger_eng')
+
+resources = [
+    'punkt',
+    'punkt_tab',
+    'averaged_perceptron_tagger_eng'
+]
+
+for r in resources:
+    try:
+        nltk.data.find(r)
+    except LookupError:
+        nltk.download(r)
+
+
+# Sample troubleshooting query
+text = "My laptop is overheating after the update."
+
+# Tokenize the text
+tokens = word_tokenize(text)
+print(tokens)
+
+# Apply POS tagging to the tokens
+tagged_tokens = nltk.pos_tag(tokens)
+print(tagged_tokens)
+
+import spacy
+
+# Load the pretrained NER model
+nlp = spacy.load("en_core_web_sm")
+
+# Process the text with NER
+doc = nlp(text)
+
+# Extract entities
+for ent in doc.ents:
+    print(ent.text, ent.label_)
+
+from transformers import pipeline
+
+# Initialize the sentiment analysis pipeline
+sentiment_analyzer = pipeline('sentiment-analysis')
+
+# Analyze the sentiment of the troubleshooting query
+result = sentiment_analyzer(text)
+print(result)
